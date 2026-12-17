@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Наш 2026 — Ярик и Лена ❤️</title>
+<meta property="og:title" content="Наш 2026 ❤️ — Ярик и Лена" />
+<meta property="og:description" content="18 карточек с итогами нашего года: 139 446 сообщений, 351 день подряд вместе и 1 774 «я тебя люблю»" />
+<meta name="theme-color" content="#09090d" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-stage: #09090d;
+    --font-display: 'Unbounded', 'Segoe UI', sans-serif;
+    --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    --p1-color: #a3ff12;
+    --p2-color: #ff4fd8;
+    --card-w: 420px;
+    --card-h: 740px;
+    --radius: 28px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-stage);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 45%, var(--glow, rgba(255, 79, 216, 0.22)), transparent 62%),
+                radial-gradient(circle at 20% 80%, rgba(163, 255, 18, 0.12), transparent 50%),
+                #09090d;
+    transition: background 0.6s ease;
+  }
+
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: linear-gradient(to bottom, rgba(9,9,13,0.92), rgba(9,9,13,0));
+    pointer-events: none;
+  }
+  .topbar > * { pointer-events: auto; }
+
+  .brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #1ed760;
+    box-shadow: 0 0 12px #1ed760;
+  }
+
+  .mode-controls { display: flex; gap: 8px; }
+  .btn-pill {
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    backdrop-filter: blur(12px);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-pill:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+  .btn-pill.active { background: #1ed760; color: #09090d; border-color: #1ed760; }
+
+  .story-stage {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 20px 36px;
+    gap: 28px;
+  }
+  body.gallery-mode .story-stage { display: none; }
+
+  .nav-arrow {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.07);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .nav-arrow:hover { background: rgba(255,255,255,0.18); transform: scale(1.06); }
+  .nav-arrow:disabled { opacity: 0.25; cursor: not-allowed; transform: none; }
+
+  .story-shell {
+    position: relative;
+    width: min(var(--card-w), calc(100vw - 24px));
+    height: min(var(--card-h), calc(100vh - 104px));
+    min-height: 620px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.12);
+    user-select: none;
+  }
+
+  .progress-row {
+    position: absolute;
+    top: 12px; left: 14px; right: 14px;
+    z-index: 30;
+    display: flex;
+    gap: 4px;
+  }
+  .prog-seg {
+    flex: 1;
+    height: 3.5px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.28);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .prog-seg-fill {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+  .prog-seg.done .prog-seg-fill,
+  .prog-seg.active .prog-seg-fill { width: 100%; }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 34px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    color: #fff;
+    animation: cardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: scale(0.97) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,0.8) 1px, transparent 0);
+    background-size: 16px 16px;
+    z-index: 1;
+  }
+  .card > * { position: relative; z-index: 2; }
+  .card-bg-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0 !important;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.22);
+    backdrop-filter: blur(6px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-num {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.78;
+  }
+
+  .title-xl {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .title-lg {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .big-stat {
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .big-stat-md {
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1.04;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .subtitle {
+    font-size: 13.5px;
+    line-height: 1.44;
+    font-weight: 500;
+    opacity: 0.92;
+    margin-top: 8px;
+  }
+
+  .panel {
+    background: rgba(10, 10, 16, 0.34);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 20px;
+    padding: 13px 15px;
+    backdrop-filter: blur(10px);
+  }
+  .panel-light {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 20px;
+    padding: 12px 15px;
+    backdrop-filter: blur(10px);
+  }
+  .panel-dark-text {
+    background: rgba(12, 12, 18, 0.1);
+    border: 1px solid rgba(12, 12, 18, 0.14);
+    border-radius: 20px;
+    padding: 13px 15px;
+  }
+
+  .vs-row { display: flex; flex-direction: column; gap: 6px; }
+  .vs-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; gap: 6px; }
+  .vs-track {
+    height: 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    overflow: hidden;
+    display: flex;
+  }
+  .vs-p1 { height: 100%; background: var(--p1-color); }
+  .vs-p2 { height: 100%; background: var(--p2-color); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini-box {
+    border-radius: 16px;
+    padding: 11px 12px;
+    background: rgba(0,0,0,0.26);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .mini-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    opacity: 0.78;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .mini-val {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .mini-sub {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .bubble {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    max-width: 94%;
+  }
+  .bubble-p1 {
+    background: rgba(163, 255, 18, 0.18);
+    border: 1px solid rgba(163, 255, 18, 0.45);
+    border-bottom-left-radius: 4px;
+  }
+  .bubble-p2 {
+    background: rgba(255, 79, 216, 0.22);
+    border: 1px solid rgba(255, 79, 216, 0.5);
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.18);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chip b { font-family: var(--font-display); font-size: 10.5px; }
+
+  .bar-list { display: flex; flex-direction: column; gap: 7px; }
+  .bar-item { display: flex; flex-direction: column; gap: 3px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; }
+  .bar-bg { height: 7.5px; border-radius: 99px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.78;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+  }
+  .dark-ink { color: #101016; }
+  .dark-ink .card-foot { border-top-color: rgba(12,12,18,0.15); }
+  .dark-ink .kicker { background: rgba(12,12,18,0.1); color: #111; }
+  .dark-ink .mini-box { background: rgba(12,12,18,0.08); border-color: rgba(12,12,18,0.14); }
+  .dark-ink .chip { background: rgba(12,12,18,0.09); border-color: rgba(12,12,18,0.16); color: #101016; }
+  .dark-ink .bar-bg { background: rgba(12,12,18,0.12); }
+
+  .accent-lime { color: #c6ff4f; }
+  .accent-pink { color: #ff8be6; }
+  .accent-gold { color: #ffe066; }
+  .accent-cyan { color: #67f3ff; }
+
+  .tap-zone-left, .tap-zone-right {
+    position: absolute;
+    top: 44px; bottom: 56px;
+    z-index: 20;
+    cursor: pointer;
+  }
+  .tap-zone-left { left: 0; width: 32%; }
+  .tap-zone-right { right: 0; width: 32%; }
+
+  .gallery-wrap {
+    display: none;
+    position: relative;
+    z-index: 10;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 86px 24px 60px;
+  }
+  body.gallery-mode .gallery-wrap { display: block; }
+  .gallery-header { text-align: center; margin-bottom: 32px; }
+  .gallery-header h1 { font-family: var(--font-display); font-size: clamp(24px, 3.6vw, 40px); font-weight: 900; }
+  .gallery-header p { margin-top: 8px; color: rgba(255,255,255,0.72); font-size: 15px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    justify-items: center;
+  }
+  .gallery-item {
+    width: 100%;
+    max-width: 400px;
+    height: 700px;
+    border-radius: 26px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .gallery-item:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.6), 0 0 0 2px rgba(30,215,96,0.6);
+  }
+  .gallery-item .card { animation: none; }
+
+  .t1  { background: linear-gradient(155deg, #16093a 0%, #5b12a8 48%, #ff2e93 100%); }
+  .t2  { background: linear-gradient(160deg, #0b1c15 0%, #0e5a36 52%, #1ed760 100%); }
+  .t3  { background: linear-gradient(160deg, #1e0a3c 0%, #3a1c99 48%, #00c2ff 100%); }
+  .t4  { background: linear-gradient(160deg, #330b00 0%, #c92a1d 52%, #ff9f1c 100%); }
+  .t5  { background: linear-gradient(160deg, #0d0c1d 0%, #2b1957 52%, #ff4fd8 100%); }
+  .t6  { background: linear-gradient(160deg, #4b0827 0%, #c9184a 52%, #ff758f 100%); }
+  .t7  { background: linear-gradient(160deg, #1a0b2e 0%, #7b1fa2 50%, #ff5c8a 100%); }
+  .t8  { background: linear-gradient(155deg, #fff1c9 0%, #ffd166 55%, #ff8fab 100%); }
+  .t9  { background: linear-gradient(160deg, #072227 0%, #0f6e6e 52%, #48e5c2 100%); }
+  .t10 { background: linear-gradient(160deg, #14132b 0%, #3b3596 52%, #9d7bff 100%); }
+  .t11 { background: linear-gradient(155deg, #eaff7b 0%, #b8f23b 52%, #4ce0b3 100%); }
+  .t12 { background: linear-gradient(160deg, #070b24 0%, #162463 52%, #ff7b54 100%); }
+  .t13 { background: linear-gradient(160deg, #191308 0%, #7a3e00 50%, #ffb703 100%); }
+  .t14 { background: linear-gradient(160deg, #071929 0%, #005f99 50%, #00f5d4 100%); }
+  .t15 { background: linear-gradient(155deg, #ff5d8f 0%, #ff9770 52%, #ffd670 100%); }
+  .t16 { background: linear-gradient(160deg, #140f2d 0%, #4b1d7a 52%, #f15bb5 100%); }
+  .t17 { background: linear-gradient(160deg, #1c0824 0%, #9b1d64 48%, #ff4d6d 100%); }
+  .t18 { background: linear-gradient(155deg, #09090f 0%, #1c103b 42%, #1ed760 115%); }
+
+  .story-hint {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    gap: 14px;
+    pointer-events: none;
+  }
+  body.gallery-mode .story-hint { display: none; }
+
+  @media (max-width: 680px) {
+    .nav-arrow { display: none; }
+    .story-stage { padding: 64px 10px 28px; }
+    .story-shell { width: 100%; height: calc(100dvh - 84px); min-height: 580px; }
+    .topbar { padding: 10px 12px; }
+    .brand-pill span.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient-bg" id="ambientBg"></div>
+
+<header class="topbar">
+  <div class="brand-pill">
+    <span class="brand-dot"></span>
+    <span>Наш 2026 ❤️</span>
+    <span class="hide-sm" style="opacity:0.6">· Ярик и Лена</span>
+  </div>
+  <div class="mode-controls">
+    <button class="btn-pill active" id="btnStory" onclick="setMode('story')">▶ Сторис</button>
+    <button class="btn-pill" id="btnGallery" onclick="setMode('gallery')">⊞ Все 18 карточек</button>
+  </div>
+</header>
+
+<main class="story-stage">
+  <button class="nav-arrow" id="prevBtn" onclick="prevCard()" aria-label="Предыдущая карточка">←</button>
+
+  <div class="story-shell" id="storyShell">
+    <div class="progress-row" id="progressRow"></div>
+    <div id="storyCardMount" style="width:100%; height:100%;"></div>
+    <div class="tap-zone-left" onclick="prevCard()" title="Назад"></div>
+    <div class="tap-zone-right" onclick="nextCard()" title="Дальше"></div>
+  </div>
+
+  <button class="nav-arrow" id="nextBtn" onclick="nextCard()" aria-label="Следующая карточка">→</button>
+</main>
+
+<div class="story-hint">
+  <span>← / → или клик по краям карточки</span>
+  <span>•</span>
+  <span id="counterHint">1 / 18</span>
+</div>
+
+<section class="gallery-wrap">
+  <div class="gallery-header">
+    <h1>Наш 2026 год — все 18 карточек</h1>
+    <p>Нажми на любую карточку, чтобы полистать как сторис • 139 446 сообщений Ярика и Лены</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<script>
+// Exact verified 2026-only data (01.01.2026 – 17.12.2026, 139,446 non-forwarded messages, 583 forwarded excluded)
+const MONTHS_2026 = [
+  { m: 'Янв', v: 12487 },
+  { m: 'Фев', v: 17257 },
+  { m: 'Мар', v: 13489 },
+  { m: 'Апр', v: 9823 },
+  { m: 'Май', v: 12655 },
+  { m: 'Июн', v: 13008 },
+  { m: 'Июл', v: 12361 },
+  { m: 'Авг', v: 12638 },
+  { m: 'Сен', v: 9791 },
+  { m: 'Окт', v: 10271 },
+  { m: 'Ноя', v: 9870 },
+  { m: 'Дек*', v: 5796 }
+];
+
+const LOVE_2026 = [
+  { m: 'Янв', p1: 82, p2: 77 },
+  { m: 'Фев', p1: 111, p2: 99 },
+  { m: 'Мар', p1: 106, p2: 94 },
+  { m: 'Апр', p1: 70, p2: 72 },
+  { m: 'Май', p1: 70, p2: 69 },
+  { m: 'Июн', p1: 91, p2: 91 },
+  { m: 'Июл', p1: 81, p2: 75 },
+  { m: 'Авг', p1: 76, p2: 72 },
+  { m: 'Сен', p1: 57, p2: 61 },
+  { m: 'Окт', p1: 65, p2: 69 },
+  { m: 'Ноя', p1: 58, p2: 63 },
+  { m: 'Дек*', p1: 32, p2: 33 }
+];
+
+const HOURS_2026 = [
+  5134, 2425, 1992, 1823, 707, 247,
+  1183, 1744, 2644, 3056, 6610, 6903,
+  6982, 7668, 8102, 9107, 8859, 7710,
+  8368, 6909, 9521, 11526, 12424, 7802
+];
+
+const DOW_2026 = [
+  { d: 'Пн', v: 19577 },
+  { d: 'Вт', v: 24069 },
+  { d: 'Ср', v: 20075 },
+  { d: 'Чт', v: 20034 },
+  { d: 'Пт', v: 18596 },
+  { d: 'Сб', v: 18275 },
+  { d: 'Вс', v: 18820 }
+];
+
+function svgMonthChart() {
+  const max = 17257;
+  const w = 340, h = 152, padB = 24, padT = 22;
+  const bw = 18, gap = 10;
+  let bars = '';
+  MONTHS_2026.forEach((item, i) => {
+    const bh = Math.max(6, Math.round((item.v / max) * (h - padB - padT)));
+    const x = 6 + i * (bw + gap);
+    const y = h - padB - bh;
+    const isPeak = item.m === 'Фев';
+    const fill = isPeak ? '#a3ff12' : (item.m === 'Дек*' ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.84)');
+    bars += `
+      <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${fill}" />
+      ${isPeak ? `<text x="${x + bw/2}" y="${y - 6}" fill="#a3ff12" font-size="9.5" font-weight="800" text-anchor="middle">17.3K</text>` : ''}
+      ${item.m === 'Мар' ? `<text x="${x + bw/2}" y="${y - 6}" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">13.5K</text>` : ''}
+      ${item.m === 'Июн' ? `<text x="${x + bw/2}" y="${y - 6}" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">13.0K</text>` : ''}
+      <text x="${x + bw/2}" y="${h - 7}" fill="rgba(255,255,255,0.82)" font-size="8.5" font-weight="700" text-anchor="middle">${item.m}</text>
+    `;
+  });
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${bars}</svg>`;
+}
+
+function svgLoveChart() {
+  const max = 210;
+  const w = 340, h = 150, padB = 24, padT = 22;
+  const bw = 18, gap = 10;
+  let bars = '';
+  LOVE_2026.forEach((item, i) => {
+    const tot = item.p1 + item.p2;
+    const bh = Math.max(8, Math.round((tot / max) * (h - padB - padT)));
+    const bh1 = Math.round((item.p1 / tot) * bh);
+    const bh2 = bh - bh1;
+    const x = 6 + i * (bw + gap);
+    const yTop = h - padB - bh;
+    const isPeak = item.m === 'Фев';
+    bars += `
+      <rect x="${x}" y="${yTop}" width="${bw}" height="${bh2}" rx="5" fill="#ff75d8" opacity="${item.m === 'Дек*' ? 0.55 : 1}" />
+      <rect x="${x}" y="${yTop + bh2 - 2}" width="${bw}" height="${bh1 + 2}" rx="5" fill="#ffe066" opacity="${item.m === 'Дек*' ? 0.55 : 1}" />
+      ${(isPeak || item.m === 'Мар' || item.m === 'Июн') ? `<text x="${x + bw/2}" y="${yTop - 6}" fill="${isPeak ? '#ffe066' : '#fff'}" font-size="9.5" font-weight="800" text-anchor="middle">${tot}</text>` : ''}
+      <text x="${x + bw/2}" y="${h - 7}" fill="rgba(255,255,255,0.82)" font-size="8.5" font-weight="700" text-anchor="middle">${item.m}</text>
+    `;
+  });
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${bars}</svg>`;
+}
+
+function svgHourChart() {
+  const max = 12424;
+  const w = 340, h = 126, padB = 22, padT = 10;
+  const bw = 10, gap = 3.8;
+  let out = '';
+  HOURS_2026.forEach((v, hr) => {
+    const bh = Math.max(5, Math.round((v / max) * (h - padB - padT)));
+    const x = 6 + hr * (bw + gap);
+    const y = h - padB - bh;
+    const fill = hr < 6 ? '#ff7b54' : (hr < 12 ? '#ffe066' : (hr < 18 ? '#48e5c2' : '#ff4fd8'));
+    out += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${fill}" opacity="${v > 11000 ? 1 : 0.85}" />`;
+    if (hr % 4 === 0) {
+      out += `<text x="${x + 5}" y="${h - 6}" fill="rgba(255,255,255,0.75)" font-size="9.5" font-weight="700" text-anchor="middle">${String(hr).padStart(2,'0')}ч</text>`;
+    }
+  });
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${out}</svg>`;
+}
+
+function svgDowChart() {
+  const max = 24069;
+  const w = 340, h = 152, padB = 26, padT = 22;
+  const bw = 32, gap = 15;
+  let out = '';
+  DOW_2026.forEach((item, i) => {
+    const bh = Math.round((item.v / max) * (h - padB - padT));
+    const x = 12 + i * (bw + gap);
+    const y = h - padB - bh;
+    const isTop = item.d === 'Вт';
+    out += `
+      <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="9" fill="${isTop ? '#fff' : 'rgba(255,255,255,0.38)'}" />
+      <text x="${x + bw/2}" y="${y - 6}" fill="${isTop ? '#fff' : 'rgba(255,255,255,0.85)'}" font-size="${isTop ? 11 : 9.5}" font-weight="800" text-anchor="middle">${(item.v/1000).toFixed(1)}K</text>
+      <text x="${x + bw/2}" y="${h - 7}" fill="${isTop ? '#fff' : 'rgba(255,255,255,0.82)'}" font-size="11" font-weight="800" text-anchor="middle">${item.d}</text>
+    `;
+  });
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${out}</svg>`;
+}
+
+function svgWaveBars() {
+  const heights = [18,32,52,26,64,44,74,38,60,82,48,30,68,54,40,72,34,58,24,46,62,36,22];
+  let rects = '';
+  heights.forEach((hh, i) => {
+    const x = 8 + i * 14;
+    const y = (90 - hh) / 2;
+    rects += `<rect x="${x}" y="${y}" width="8" height="${hh}" rx="4" fill="${i % 3 === 0 ? '#ff4fd8' : '#ffb3f0'}" opacity="${0.7 + (hh/240)}"/>`;
+  });
+  return `<svg viewBox="0 0 338 90" width="100%" height="70">${rects}</svg>`;
+}
+
+const CARDS = [
+  // 1. COVER
+  {
+    theme: 't1',
+    glow: 'rgba(255, 46, 147, 0.34)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="360" cy="110" r="170" fill="#ff2e93" opacity="0.28"/>
+        <circle cx="60" cy="620" r="190" fill="#a3ff12" opacity="0.18"/>
+        <path d="M-20 430 Q120 340 230 430 T450 400" stroke="#ffe066" stroke-width="5" fill="none" opacity="0.45"/>
+        <path d="M-20 455 Q120 365 230 455 T450 425" stroke="#ff75d8" stroke-width="2.5" fill="none" opacity="0.5"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">❤️ НАШ 2026 ГОД</span>
+          <span class="card-num">01 / 18</span>
+        </div>
+        <div style="margin-top:22px;">
+          <div style="font-size:12.5px; font-weight:800; letter-spacing:0.13em; text-transform:uppercase; color:#a3ff12;">1 ЯНВ — 17 ДЕК 2026</div>
+          <h1 class="title-xl" style="font-size:36px; margin-top:10px;">НАШ 2026<br/>В СЛОВАХ<br/>И ГОЛОСЕ</h1>
+          <p class="subtitle" style="font-size:14.5px; margin-top:12px;">
+            Весь наш год в одном месте: 351 день подряд на связи, 32 часа Лениных кружочков и голосовых и почти две тысячи «я тебя люблю».
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center; margin:4px 0;">
+        <svg viewBox="0 0 260 144" width="225" height="126">
+          <defs>
+            <linearGradient id="gVinyl" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a3ff12"/>
+              <stop offset="100%" stop-color="#00f5d4"/>
+            </linearGradient>
+            <linearGradient id="gHeart" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff4fd8"/>
+              <stop offset="100%" stop-color="#ffe066"/>
+            </linearGradient>
+          </defs>
+          <circle cx="95" cy="72" r="54" fill="#111" stroke="url(#gVinyl)" stroke-width="5"/>
+          <circle cx="95" cy="72" r="36" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <circle cx="95" cy="72" r="21" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <circle cx="95" cy="72" r="13" fill="url(#gVinyl)"/>
+          <circle cx="95" cy="72" r="4" fill="#111"/>
+          <path d="M175 114 C175 114 128 84 128 54 C128 37 142 25 157 25 C166 25 173 30 175 37 C177 30 184 25 193 25 C208 25 222 37 222 54 C222 84 175 114 175 114 Z" fill="url(#gHeart)"/>
+          <text x="175" y="72" text-anchor="middle" fill="#16093a" font-family="Unbounded" font-size="14" font-weight="900">2026</text>
+        </svg>
+      </div>
+
+      <div>
+        <div class="panel" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:10.5px; opacity:0.75; font-weight:700; text-transform:uppercase;">Сообщений за год</div>
+            <div style="font-family:var(--font-display); font-size:23px; font-weight:900; color:#a3ff12;">139 446</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:10.5px; opacity:0.75; font-weight:700; text-transform:uppercase;">На связи каждый день</div>
+            <div style="font-family:var(--font-display); font-size:17px; font-weight:800; color:#ffe066;">351 из 351</div>
+          </div>
+        </div>
+        <div class="card-foot" style="margin-top:12px;">
+          <span>Листай дальше →</span>
+          <span>Ярик ❤️ Лена · 2026</span>
+        </div>
+      </div>
+    `
+  },
+
+  // 2. SCALE OF 2026
+  {
+    theme: 't2',
+    glow: 'rgba(30, 215, 96, 0.3)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <rect x="-40" y="510" width="500" height="260" transform="rotate(-8 210 640)" fill="#052b1a" opacity="0.55"/>
+        <circle cx="350" cy="120" r="110" fill="#a3ff12" opacity="0.16"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">📚 СКОЛЬКО МЫ НАПИСАЛИ</span>
+          <span class="card-num">02 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:8px;">Написали на три толстых книжки!</h2>
+        <div class="big-stat accent-lime" style="margin-top:14px;">356 871</div>
+        <div style="font-size:14.5px; font-weight:700; margin-top:4px;">слово с 1 января по 17 декабря</div>
+        <p class="subtitle">
+          Это почти по <b>400 сообщений каждый день</b>! А первым в 2026-м написал Ярик в <b>00:01 1 января</b>: <i>«С Новым годом милая моя»</i>.
+        </p>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="vs-row">
+          <div class="vs-labels">
+            <span class="accent-lime">Ярик · 76 167 (54.6%)</span>
+            <span class="accent-pink">Лена · 63 279 (45.4%)</span>
+          </div>
+          <div class="vs-track">
+            <div class="vs-p1" style="width:54.6%"></div>
+            <div class="vs-p2" style="width:45.4%"></div>
+          </div>
+        </div>
+
+        <div class="vs-row">
+          <div class="vs-labels">
+            <span class="accent-lime">Слов: 208 822 (58.5%)</span>
+            <span class="accent-pink">Слов: 148 049 (41.5%)</span>
+          </div>
+          <div class="vs-track">
+            <div class="vs-p1" style="width:58.5%"></div>
+            <div class="vs-p2" style="width:41.5%"></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:2px;">
+          <div class="mini-box">
+            <div class="mini-label">Ярик</div>
+            <div class="mini-val accent-lime">~3 слова</div>
+            <div class="mini-sub">Пишет коротко, но сразу по 2–3 сообщения подряд</div>
+          </div>
+          <div class="mini-box">
+            <div class="mini-label">Лена</div>
+            <div class="mini-val accent-pink">~3 слова</div>
+            <div class="mini-sub">А всё самое длинное — в кружочки и ГС!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>Всего 139 446 сообщений за год</span>
+        <span>02 / 18</span>
+      </div>
+    `
+  },
+
+  // 3. MONTHLY EVOLUTION 2026
+  {
+    theme: 't3',
+    glow: 'rgba(0, 194, 255, 0.32)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="80" cy="140" r="140" fill="#00c2ff" opacity="0.2"/>
+        <circle cx="380" cy="600" r="160" fill="#ff4fd8" opacity="0.22"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">📈 ПО МЕСЯЦАМ</span>
+          <span class="card-num">03 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:8px;">В феврале чат буквально горел</h2>
+        <p class="subtitle">
+          Самый короткий месяц в году, а вы наболтали <b>17 257 сообщений</b> — больше 600 штук каждый день! Летом тоже не сбавляли: по 12–13 тысяч в месяц.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="font-size:10.5px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; opacity:0.8; margin-bottom:6px;">Как менялся наш темп</div>
+        ${svgMonthChart()}
+        <div style="font-size:10.5px; opacity:0.72; margin-top:4px;">*Декабрь ещё идёт — и уже почти 6 тысяч!</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <div class="mini-label">Самый болтливый</div>
+          <div class="mini-val accent-lime">Февраль</div>
+          <div class="mini-sub">17 257 сообщений (~616 в день!)</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">Тоже в огне</div>
+          <div class="mini-val accent-cyan">Мар и Июн</div>
+          <div class="mini-sub">13.5K в марте и 13K в июне</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>Ни разу не опускались ниже 9.7K за месяц</span>
+        <span>03 / 18</span>
+      </div>
+    `
+  },
+
+  // 4. 351/351 STREAK & PEAK DAY 2026
+  {
+    theme: 't4',
+    glow: 'rgba(255, 120, 28, 0.34)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <path d="M290 40 C360 120 390 210 320 270 C260 320 210 250 245 180 C265 140 275 100 290 40 Z" fill="#ffe066" opacity="0.22"/>
+        <circle cx="70" cy="650" r="150" fill="#ff9f1c" opacity="0.2"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">🔥 НИ ДНЯ ДРУГ БЕЗ ДРУГА</span>
+          <span class="card-num">04 / 18</span>
+        </div>
+        <div class="big-stat accent-gold" style="margin-top:12px;">351 ИЗ 351</div>
+        <h2 class="title-lg" style="margin-top:6px;">дней подряд — вообще без пропусков!</h2>
+        <p class="subtitle">
+          С <b>1 января по сегодня</b> вы списывались абсолютно каждый день. Ни одной тихой даты за весь 2026 год!
+        </p>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; gap:9px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#ffe066;">⚡ Самый бешеный день</span>
+          <span style="font-family:var(--font-display); font-size:13.5px; font-weight:800;">26 августа</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:10px;">
+          <span class="big-stat-md">1 802</span>
+          <span style="font-size:12.5px; opacity:0.88;">сообщения за один день!</span>
+        </div>
+        <p style="font-size:12px; line-height:1.4; opacity:0.9;">
+          Конец августа вообще выдался легендарным — сразу три самых шумных дня года выпали на одну неделю: <b>25, 26 и 29 августа</b>!
+        </p>
+      </div>
+
+      <div class="panel-light" style="padding:10px 13px;">
+        <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; opacity:0.82; margin-bottom:5px;">Четыре самых жарких дня</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:11.5px; font-weight:700;">
+          <span>🥇 26 авг · 1 802</span>
+          <span>🥈 2 июн · 1 587</span>
+          <span>🥉 5 фев · 1 385</span>
+          <span>🏅 25 авг · 1 319</span>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>Ярик 1 028 × Лена 774 в день рекорда</span>
+        <span>04 / 18</span>
+      </div>
+    `
+  },
+
+  // 5. TEXT VS VOICE/CIRCLES 2026
+  {
+    theme: 't5',
+    glow: 'rgba(255, 79, 216, 0.34)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="340" cy="210" r="150" fill="#ff4fd8" opacity="0.22"/>
+        <circle cx="60" cy="540" r="140" fill="#7b2cbf" opacity="0.35"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">🎙️ ТЕКСТ VS КРУЖОЧКИ</span>
+          <span class="card-num">05 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:8px;">Писатель и Королева кружочков</h2>
+        <p class="subtitle">
+          Ярик строчит текст, а Лена ❤️ записала <b>целых 32 часа</b> голосовых и кружочков — в 8 раз больше, чем Ярик!
+        </p>
+      </div>
+
+      <div class="panel" style="text-align:center;">
+        <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#ff8be6; letter-spacing:0.08em;">Наговорила и наснимала Лена ❤️</div>
+        <div class="big-stat accent-pink" style="margin:6px 0 4px;">32.3 ЧАСА</div>
+        <div style="font-size:12px; opacity:0.9; margin-bottom:6px;">1 762 голосовых (16.3 ч) + 2 685 кружочков (16.0 ч)</div>
+        ${svgWaveBars()}
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <div class="mini-label">А что Ярик?</div>
+          <div class="mini-val accent-lime">4.0 ч</div>
+          <div class="mini-sub">Всего 153 ГС и 357 кружочков за год</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">Самое длинное ГС</div>
+          <div class="mini-val accent-gold">10м 11с</div>
+          <div class="mini-sub">Внезапно у Ярика (14 мар в 2 ночи!). У Лены — 7м 26с</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>А ещё 1 859 фоток и 336 видео друг другу</span>
+        <span>05 / 18</span>
+      </div>
+    `
+  },
+
+  // 6. LOVE DECLARATIONS 2026
+  {
+    theme: 't6',
+    glow: 'rgba(255, 77, 109, 0.38)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <path d="M320 220 C320 220 225 160 225 98 C225 65 252 40 284 40 C302 40 315 50 320 62 C325 50 338 40 356 40 C388 40 415 65 415 98 C415 160 320 220 320 220 Z" fill="#ffb3c1" opacity="0.2"/>
+        <circle cx="50" cy="610" r="140" fill="#ff4d6d" opacity="0.28"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">❤️ ГЛАВНЫЕ СЛОВА</span>
+          <span class="card-num">06 / 18</span>
+        </div>
+        <div class="big-stat" style="margin-top:10px;">1 774 РАЗА</div>
+        <h2 class="title-lg" style="margin-top:4px;">мы сказали «Я тебя люблю»</h2>
+        <p class="subtitle">
+          Почти ровно пополам — <b>50.7% против 49.3%</b>! Получается по <b>5 признаний каждый день</b> весь год.
+        </p>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="vs-row">
+          <div class="vs-labels">
+            <span class="accent-lime">Ярик · 899 (50.7%)</span>
+            <span style="color:#ffd6e0;">Лена · 875 (49.3%)</span>
+          </div>
+          <div class="vs-track">
+            <div class="vs-p1" style="width:50.7%"></div>
+            <div style="width:49.3%; background:#ffccd5;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:2px; font-size:10.5px; font-weight:800; text-transform:uppercase; opacity:0.8;">✨ Первые признания 2026 года</div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <div class="bubble bubble-p2">
+            «люблю тебя очень очень сильно💋💋» <span style="opacity:0.75; font-size:10px;">01.01, 04:47</span>
+          </div>
+          <div class="bubble bubble-p1">
+            «Как я тебя люблю малышка моя» <span style="opacity:0.75; font-size:10px;">01.01, 04:50</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-light" style="padding:10px 13px;">
+        <div style="font-size:12px; line-height:1.4;">
+          🥹 <b>+ 183 раза «скучаю»</b> за 2026 год — и тут почти идеально поровну: <b>96</b> у Ярика и <b>87</b> у Лены!
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>Никто не тянет одеяло на себя — идеально поровну</span>
+        <span>06 / 18</span>
+      </div>
+    `
+  },
+
+  // 7. LOVE GROWTH CURVE 2026
+  {
+    theme: 't7',
+    glow: 'rgba(186, 60, 255, 0.34)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="350" cy="140" r="140" fill="#ff5c8a" opacity="0.22"/>
+        <circle cx="40" cy="600" r="170" fill="#7b1fa2" opacity="0.35"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">💓 ВЕСЬ ГОД В ЛЮБВИ</span>
+          <span class="card-num">07 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:8px;">Каждый месяц — больше сотни «люблю»</h2>
+        <p class="subtitle">
+          Больше всего нежности было в <b>феврале (210)</b> и <b>марте (200)</b>, а в июне вообще случилась магия — <b>ровно 91 × 91</b>!
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:10.5px; font-weight:800; text-transform:uppercase; opacity:0.82;">Признания по месяцам</span>
+          <span style="font-size:10.5px; font-weight:700;">
+            <span style="color:#ffe066;">■ Ярик</span> &nbsp; <span style="color:#ff75d8;">■ Лена</span>
+          </span>
+        </div>
+        ${svgLoveChart()}
+        <div style="font-size:10.5px; opacity:0.74; margin-top:4px;">*Декабрь ещё не закончился — а уже 65 признаний!</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <div class="mini-label">Месяц любви</div>
+          <div class="mini-val accent-gold">Февраль</div>
+          <div class="mini-sub">210 раз (по 7.5 раз в день!)</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">Магия июня</div>
+          <div class="mini-val accent-pink">91 × 91</div>
+          <div class="mini-sub">Сказали друг другу ровно одинаково!</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>А осенью Лена вообще обогнала Ярика ❤️</span>
+        <span>07 / 18</span>
+      </div>
+    `
+  },
+
+  // 8. PET NAMES 2026 (DARK INK BRIGHT CARD)
+  {
+    theme: 't8',
+    glow: 'rgba(255, 209, 102, 0.34)',
+    darkInk: true,
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="370" cy="90" r="130" fill="#ff8fab" opacity="0.45"/>
+        <circle cx="40" cy="640" r="150" fill="#fff" opacity="0.35"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">🐾 КАК МЫ ДРУГ ДРУГА ЗОВЁМ</span>
+          <span class="card-num">08 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:6px;">7 257 ласковых прозвищ!</h2>
+        <p class="subtitle" style="opacity:0.85;">
+          Ярик вообще не стесняется в нежностях (<b>5 562 раза</b>!), а у Лены появилось своё фирменное словечко, которого нет у него.
+        </p>
+      </div>
+
+      <div class="panel-dark-text" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase;">💚 Как Ярик звал её (5 562 раза)</div>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-meta"><span>🌸 Милая</span><span>1 455</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:100%; background:#101016;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>🐱 Киса / кисуля</span><span>1 071</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:74%; background:#d90429;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>🐭 Мышка / мышонок</span><span>779</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:54%; background:#7209b7;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>🐈 Котёнок (746) · ❤️ Любимая (685)</span><span>1 431</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:51%; background:#f72585;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>✨ Красотка (521) · 🧸 Малышка (299)</span><span>820</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:36%; background:#3a86ff;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-dark-text">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; margin-bottom:7px;">💖 Как Лена звала его (1 695 раз)</div>
+        <div class="chips">
+          <span class="chip" style="background:#101016; color:#ffd166;">❤️ любимый <b>1 014</b></span>
+          <span class="chip">🌸 милый <b>367</b></span>
+          <span class="chip">🐾 коть <b>152</b></span>
+          <span class="chip">🐈 котёнок <b>117</b></span>
+        </div>
+        <div style="font-size:11px; margin-top:7px; opacity:0.84; font-weight:600;">
+          «Коть» (152 раза против 0 у него) — главный хит 2026 года!
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>20 ласковых слов каждый день года</span>
+        <span>08 / 18</span>
+      </div>
+    `
+  },
+
+  // 9. SUPPORT & CARE 2026
+  {
+    theme: 't9',
+    glow: 'rgba(72, 229, 194, 0.3)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="350" cy="140" r="150" fill="#48e5c2" opacity="0.18"/>
+        <circle cx="60" cy="620" r="160" fill="#072227" opacity="0.5"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">🫂 ПОДДЕРЖКА И ЗАБОТА</span>
+          <span class="card-num">09 / 18</span>
+        </div>
+        <div class="big-stat accent-cyan" style="margin-top:10px;">1 682 РАЗА</div>
+        <h2 class="title-lg" style="margin-top:4px;">мы поддерживали друг друга</h2>
+        <p class="subtitle">
+          Ярик — личный фан-клуб Лены: похвалил <b>«молодец / умничка / горжусь» 837 раз</b> за год!
+        </p>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="vs-row">
+          <div class="vs-labels">
+            <span class="accent-lime">Ярик · 1 359 (81%)</span>
+            <span class="accent-pink">Лена · 323 (19%)</span>
+          </div>
+          <div class="vs-track">
+            <div class="vs-p1" style="width:80.8%"></div>
+            <div class="vs-p2" style="width:19.2%"></div>
+          </div>
+        </div>
+
+        <div class="bar-list" style="margin-top:2px;">
+          <div class="bar-item">
+            <div class="bar-meta"><span>🌟 «Молодец / умничка / горжусь»</span><span>960</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:100%; background:#a3ff12;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>💬 «Как ты / как настроение?»</span><span>246</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:26%; background:#48e5c2;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>🛡️ «Не переживай / не грусти»</span><span>167</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:17%; background:#ff8be6;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>🛌 «Отдыхай / поправляйся»</span><span>130</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:14%; background:#ffe066;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>🤝 «Я рядом» (71) · 🍲 «Покушал(а)?» (64)</span><span>135</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:14%; background:#67f3ff;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-light" style="padding:10px 13px; font-size:11.5px;">
+        🎙️ Лена часто поддерживает живым голосом в своих 1 762 ГС, а в тексте её главный вопрос заботы — <i>«выспался?»</i> (<b>142 раза</b> против 30 у него!).
+      </div>
+
+      <div class="card-foot">
+        <span>Свои люди — всегда прикроют спину</span>
+        <span>09 / 18</span>
+      </div>
+    `
+  },
+
+  // 10. REQUESTS 2026
+  {
+    theme: 't10',
+    glow: 'rgba(157, 123, 255, 0.34)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <rect x="240" y="-20" width="220" height="220" rx="48" transform="rotate(18 350 90)" fill="#9d7bff" opacity="0.22"/>
+        <circle cx="50" cy="640" r="140" fill="#ff4fd8" opacity="0.16"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">🙏 «СЛУШАЙ, МОЖЕШЬ?..»</span>
+          <span class="card-num">10 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:8px;">526 просьб за весь год</h2>
+        <p class="subtitle">
+          Просили друг друга о помощи почти поровну — Ярик 294 раза, Лена 232. И всегда выручали!
+        </p>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; gap:11px;">
+        <div class="vs-row">
+          <div class="vs-labels">
+            <span class="accent-lime">Ярик · 294 (56%)</span>
+            <span class="accent-pink">Лена · 232 (44%)</span>
+          </div>
+          <div class="vs-track">
+            <div class="vs-p1" style="width:55.9%"></div>
+            <div class="vs-p2" style="width:44.1%"></div>
+          </div>
+        </div>
+
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-meta"><span>❓ «Можешь / сможешь...»</span><span>284</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:100%; background:#a3ff12;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>📸 «Скинь / покажи / сфоткай»</span><span>95</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:34%; background:#ff8be6;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>📞 «Позвони / напиши / разбуди»</span><span>63</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:22%; background:#67f3ff;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>✨ «Пожалуйста / пж» (Лена 25 × 18)</span><span>43</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:15%; background:#ffe066;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>🛠️ «Помоги / глянь» (40) · 🛍️ «Купи» (12)</span><span>52</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:18%; background:#c77dff;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <div class="mini-label">«Спасибо» в 2026</div>
+          <div class="mini-val accent-gold">136</div>
+          <div class="mini-sub">Ярик 75 × Лена 61</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">«Прости / извини»</div>
+          <div class="mini-val accent-cyan">109</div>
+          <div class="mini-sub">Ярик 81 × Лена 28</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>Команда, на которую можно положиться</span>
+        <span>10 / 18</span>
+      </div>
+    `
+  },
+
+  // 11. REMINDERS VS FORGOT 2026 (BRIGHT LIME DARK INK)
+  {
+    theme: 't11',
+    glow: 'rgba(184, 242, 59, 0.32)',
+    darkInk: true,
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="360" cy="110" r="140" fill="#fff" opacity="0.35"/>
+        <circle cx="40" cy="640" r="160" fill="#00b4d8" opacity="0.2"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">⏰ НАПОМИНАЛКИ И «ОЙ, ЗАБЫЛ»</span>
+          <span class="card-num">11 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:8px;">Ничья 52 × 50 и вечное «ой, забыл!»</h2>
+        <p class="subtitle" style="opacity:0.84;">
+          Роли поделились сами: Ярик следит, чтобы Лена поела и легла спать, а Лена — чтобы Ярик ничего не забыл и не проспал!
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box" style="background:rgba(16,16,22,0.88); color:#fff;">
+          <div class="mini-label" style="color:#eaff7b;">Напоминания 2026</div>
+          <div class="mini-val" style="color:#eaff7b;">52 × 50</div>
+          <div class="mini-sub">Лена чуть впереди: «не забудь» (15) и будильник (14)!</div>
+        </div>
+        <div class="mini-box" style="background:rgba(16,16,22,0.88); color:#fff;">
+          <div class="mini-label" style="color:#ff8be6;">Слово «забыл(а)»</div>
+          <div class="mini-val" style="color:#ff8be6;">102 × 48</div>
+          <div class="mini-sub">Ярик признаётся «забыл» в 2.1 раза чаще!</div>
+        </div>
+      </div>
+
+      <div class="panel-dark-text" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase;">📋 Топ напоминаний 2026 года</div>
+        <div class="chips">
+          <span class="chip">🍲 Поешь / покушай <b>43</b></span>
+          <span class="chip">🌙 Иди спать! <b>21</b></span>
+          <span class="chip">🔔 Не забудь / напомни <b>19</b></span>
+          <span class="chip">⏰ Будильник / не проспи <b>15</b></span>
+          <span class="chip">🔋 Зарядка / ключи <b>4</b></span>
+        </div>
+        <div style="font-size:11.5px; margin-top:4px; font-weight:600; opacity:0.86;">
+          И ещё <b>289 раз</b> звучало «хочу есть / кушать» и <b>289 раз</b> — «хочу спать / не выспался» (ровно по 289!).
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>Еда и сон — две главные ценности года</span>
+        <span>11 / 18</span>
+      </div>
+    `
+  },
+
+  // 12. CIRCADIAN RHYTHM 2026
+  {
+    theme: 't12',
+    glow: 'rgba(255, 123, 84, 0.3)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="345" cy="115" r="56" fill="#ffe066" opacity="0.26"/>
+        <circle cx="365" cy="105" r="50" fill="#0d1747" opacity="0.9"/>
+        <circle cx="60" cy="640" r="180" fill="#ff7b54" opacity="0.25"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">🌙 КОГДА МЫ ВООБЩЕ СПИМ?</span>
+          <span class="card-num">12 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:8px;">Любимое время поболтать — 22:00</h2>
+        <p class="subtitle">
+          В 10 вечера улетает <b>12 424 сообщения</b> — самое уютное время дня. А глубокой ночью (с 00 до 5 утра) вы настрочили ещё <b>12 328</b>!
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:800; opacity:0.85; margin-bottom:6px;">
+          <span>КОГДА МЫ ПИШЕМ</span>
+          <span>Пик в 22:00</span>
+        </div>
+        ${svgHourChart()}
+        <div style="display:flex; justify-content:space-between; font-size:10.5px; opacity:0.78; margin-top:4px;">
+          <span style="color:#ff7b54;">■ Ночь 12.3K</span>
+          <span style="color:#ffe066;">■ Утро 22.1K</span>
+          <span style="color:#48e5c2;">■ День 48.4K</span>
+          <span style="color:#ff4fd8;">■ Вечер 56.6K</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <div class="mini-label">☀️ «Доброе утро»</div>
+          <div class="mini-val accent-pink">332 × 278</div>
+          <div class="mini-sub">Лена желает первой почти каждый день!</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">🌙 «Спокойной ночи»</div>
+          <div class="mini-val accent-gold">330 × 326</div>
+          <div class="mini-sub">Фотофиниш! Разница всего в 4 сообщения!</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>610 «доброе утро» и 656 «спокойной ночи»</span>
+        <span>12 / 18</span>
+      </div>
+    `
+  },
+
+  // 13. TUESDAY SURPRISE (DAYS OF WEEK 2026)
+  {
+    theme: 't13',
+    glow: 'rgba(255, 183, 3, 0.34)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="350" cy="150" r="150" fill="#ffb703" opacity="0.22"/>
+        <circle cx="60" cy="600" r="140" fill="#fb8500" opacity="0.2"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">📅 ДНИ НЕДЕЛИ</span>
+          <span class="card-num">13 / 18</span>
+        </div>
+        <div class="big-stat accent-gold" style="margin-top:10px; font-size:38px; letter-spacing:-0.02em;">ВТОРНИК</div>
+        <h2 class="title-lg" style="margin-top:6px;">— внезапный чемпион этого года!</h2>
+        <p class="subtitle">
+          По вторникам вы болтаете больше всего — <b>24 069 сообщений</b>! А вот в субботу в чате тише всего — наверное, потому что вы вместе вживую.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; opacity:0.82; margin-bottom:8px;">Сколько пишем по дням</div>
+        ${svgDowChart()}
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <div class="mini-label">Самый тихий день</div>
+          <div class="mini-val">Сб · 18.3K</div>
+          <div class="mini-sub">В выходные вы чаще вместе вживую!</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">Середина недели</div>
+          <div class="mini-val accent-gold">Ср · Чт</div>
+          <div class="mini-sub">Оба дня ровно по 20.0K сообщений</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>В будни в чате, в выходные — рядом</span>
+        <span>13 / 18</span>
+      </div>
+    `
+  },
+
+  // 14. TELEPATHY & SPEED 2026
+  {
+    theme: 't14',
+    glow: 'rgba(0, 245, 212, 0.32)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="210" cy="280" r="190" fill="none" stroke="#00f5d4" stroke-width="1.5" opacity="0.25"/>
+        <circle cx="210" cy="280" r="135" fill="none" stroke="#00f5d4" stroke-width="1.5" opacity="0.32"/>
+        <circle cx="210" cy="280" r="80" fill="none" stroke="#a3ff12" stroke-width="2" opacity="0.4"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">⚡ ТЕЛЕПАТИЯ</span>
+          <span class="card-num">14 / 18</span>
+        </div>
+        <div class="big-stat accent-cyan" style="margin-top:10px;">1 791 РАЗ</div>
+        <h2 class="title-lg" style="margin-top:4px;">вы нажали «Отправить» секунда в секунду</h2>
+        <p class="subtitle">
+          По <b>5 раз каждый день</b> вы пишете одновременно! И отвечаете друг другу буквально за пару секунд.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box">
+          <div class="mini-label">Обычно отвечает</div>
+          <div class="mini-val accent-pink">8 сек</div>
+          <div class="mini-sub">Лена отвечает молниеносно!</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">Обычно отвечает</div>
+          <div class="mini-val accent-lime">9 сек</div>
+          <div class="mini-sub">Ярик не отстаёт ни на секунду!</div>
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; gap:10px;">
+        <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#67f3ff;">🏆 Кто пишет первым после долгой паузы?</div>
+        <div class="vs-row">
+          <div class="vs-labels">
+            <span class="accent-pink">Лена · 220 (79%)</span>
+            <span class="accent-lime">Ярик · 59 (21%)</span>
+          </div>
+          <div class="vs-track">
+            <div class="vs-p2" style="width:78.9%"></div>
+            <div class="vs-p1" style="width:21.1%"></div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:700; opacity:0.92;">
+          <span style="white-space:nowrap;">🔥 Подряд: 166 × 62</span>
+          <span style="white-space:nowrap;">↩️ Реплаев: 21 000</span>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>Рекорд — 166 сообщений подряд от Лены!</span>
+        <span>14 / 18</span>
+      </div>
+    `
+  },
+
+  // 15. LAUGH BATTLE 2026 (BRIGHT CORAL/GOLD DARK INK)
+  {
+    theme: 't15',
+    glow: 'rgba(255, 130, 112, 0.38)',
+    darkInk: true,
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <text x="-10" y="190" font-family="Unbounded" font-size="90" font-weight="900" fill="#fff" opacity="0.16">АХАХ</text>
+        <text x="110" y="650" font-family="Unbounded" font-size="84" font-weight="900" fill="#fff" opacity="0.16">ХАХА</text>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">😂 КТО БОЛЬШЕ СМЕЁТСЯ</span>
+          <span class="card-num">15 / 18</span>
+        </div>
+        <div class="big-stat" style="margin-top:10px;">12 088</div>
+        <h2 class="title-lg" style="margin-top:4px;">раз мы смеялись в чате!</h2>
+        <p class="subtitle" style="opacity:0.86;">
+          По <b>34 повода посмеяться каждый день</b>! В этом году Ярик обогнал Лену по «хаха» (57% против 43%).
+        </p>
+      </div>
+
+      <div class="panel-dark-text" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="vs-row">
+          <div class="vs-labels">
+            <span>Ярик · 6 921 (57%)</span>
+            <span>Лена · 5 167 (43%)</span>
+          </div>
+          <div class="vs-track" style="background:rgba(16,16,22,0.14);">
+            <div style="width:57.3%; background:#101016;"></div>
+            <div style="width:42.7%; background:#c9184a;"></div>
+          </div>
+        </div>
+        <div style="font-size:12px; line-height:1.42; font-weight:600;">
+          🎭 <b>Смех в каждом десятом сообщении:</b><br/>
+          И у Ярика (9.9%), и у Лены (9.8%) почти каждое десятое текстовое сообщение 2026 года — это хохот!
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box" style="background:rgba(16,16,22,0.88); color:#fff;">
+          <div class="mini-label" style="color:#ffd670;">Рекорд Ярика ’26</div>
+          <div class="mini-val" style="color:#a3ff12;">84 буквы</div>
+          <div class="mini-sub" style="word-break:break-all; font-size:10px;">«хахахахаахахахахахаха...»</div>
+        </div>
+        <div class="mini-box" style="background:rgba(16,16,22,0.88); color:#fff;">
+          <div class="mini-label" style="color:#ffd670;">Рекорд Лены ’26</div>
+          <div class="mini-val" style="color:#ff8fab;">78 букв</div>
+          <div class="mini-sub" style="word-break:break-all; font-size:10px;">«хахахахахахахахахахх...»</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <span>С вами точно не соскучишься</span>
+        <span>15 / 18</span>
+      </div>
+    `
+  },
+
+  // 16. FUNNY HABITS & SIGNATURE WORDS 2026
+  {
+    theme: 't16',
+    glow: 'rgba(241, 91, 181, 0.34)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="360" cy="130" r="140" fill="#f15bb5" opacity="0.22"/>
+        <circle cx="50" cy="610" r="150" fill="#9b5de5" opacity="0.28"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">🎭 НАШИ ПРИВЫЧКИ</span>
+          <span class="card-num">16 / 18</span>
+        </div>
+        <h2 class="title-lg" style="margin-top:8px;">Словечки, по которым вас узнаешь с первой строчки</h2>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; gap:7px;">
+        <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#a3ff12;">💚 Фишки Ярика</div>
+        <div class="chips">
+          <span class="chip">умничка <b>267</b></span>
+          <span class="chip">самая <b>241</b></span>
+          <span class="chip">рад <b>214</b></span>
+          <span class="chip">лучшая <b>86</b></span>
+          <span class="chip">занята? <b>166</b></span>
+        </div>
+        <div style="font-size:11.5px; opacity:0.88; margin-top:2px;">
+          Спрашивает <b>«занята?»</b> почти в 4 раза чаще (166 × 46) и принципиально игнорирует букву «ё» — написал её всего <b>2 раза за весь год</b>!
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; gap:7px;">
+        <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#ff8be6;">💖 Фишки Лены</div>
+        <div class="chips">
+          <span class="chip">неа <b>396</b></span>
+          <span class="chip">пошла <b>165</b></span>
+          <span class="chip">коть <b>152</b></span>
+          <span class="chip">выспался <b>142</b></span>
+          <span class="chip">собаками <b>93</b></span>
+        </div>
+        <div style="font-size:11.5px; opacity:0.88; margin-top:2px;">
+          Обожает букву <b>«ё»</b> (<b>216 раз против 2 у Ярика!</b>) и чаще всех пишет КАПСОМ от переизбытка эмоций (<b>174 × 35</b>).
+        </div>
+      </div>
+
+      <div class="panel-light" style="padding:10px 13px; font-size:11.5px;">
+        🐶 <b>Уютные сюжеты года:</b> <i>«собаками»</i> (93 раза) и <i>«на кухне»</i> (79 раз) — сразу чувствуется домашнее тепло!
+      </div>
+
+      <div class="card-foot">
+        <span>Два таких разных и родных характера</span>
+        <span>16 / 18</span>
+      </div>
+    `
+  },
+
+  // 17. KISSES, EMOJIS & STICKERS 2026
+  {
+    theme: 't17',
+    glow: 'rgba(255, 77, 109, 0.38)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="340" cy="130" r="145" fill="#ff4d6d" opacity="0.24"/>
+        <circle cx="70" cy="600" r="160" fill="#ff75d8" opacity="0.18"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">💋 ЯЗЫК ПОЦЕЛУЕВ И СТИКЕРОВ</span>
+          <span class="card-num">17 / 18</span>
+        </div>
+        <div class="big-stat accent-gold" style="margin-top:8px;">14 811 💋</div>
+        <h2 class="title-lg" style="margin-top:4px;">поцелуев в тексте и реакциях!</h2>
+        <p class="subtitle">
+          В 2026-м <b>💋 стал вашим главным символом года</b> — по 42 поцелуя каждый день, плюс <b>9 941 стикер</b>!
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel" style="padding:12px;">
+          <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#a3ff12;">Ярик · 2026</div>
+          <div style="font-size:25px; margin:6px 0; letter-spacing:3px;">💋 ❤️ 😵</div>
+          <div style="font-size:11px; opacity:0.88;">Топ-стикеры:<br/><b>😘 (700) · 😊 (641) · 🤗 (512)</b></div>
+          <div style="font-size:10.5px; opacity:0.74; margin-top:4px;">Всего 5 273 стикера</div>
+        </div>
+        <div class="panel" style="padding:12px;">
+          <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#ff8be6;">Лена · 2026</div>
+          <div style="font-size:25px; margin:6px 0; letter-spacing:3px;">💋 ❤️ 😭</div>
+          <div style="font-size:11px; opacity:0.88;">Топ-стикеры:<br/><b>😘 (782) · 🍀 (434) · 😡 (396)</b></div>
+          <div style="font-size:10.5px; opacity:0.74; margin-top:4px;">Всего 4 668 стикеров</div>
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#ffe066;">🔥 Главные реакции 2026</div>
+          <div style="font-size:12px; margin-top:4px; line-height:1.4;">
+            Ярик ей: <b>7 555 💋</b> и <b>637 ❤️‍🔥</b><br/>
+            Лена ему: <b>3 735 💋</b> и <b>322 💘</b>
+          </div>
+        </div>
+        <div style="font-size:40px;">❤️‍🔥</div>
+      </div>
+
+      <div class="card-foot">
+        <span>В тексте 💋 почти поровну: 1 801 × 1 720!</span>
+        <span>17 / 18</span>
+      </div>
+    `
+  },
+
+  // 18. FINALE SUMMARY CARD 2026
+  {
+    theme: 't18',
+    glow: 'rgba(30, 215, 96, 0.36)',
+    html: `
+      <svg class="card-bg-svg" viewBox="0 0 420 740" preserveAspectRatio="none">
+        <circle cx="350" cy="90" r="160" fill="#1ed760" opacity="0.24"/>
+        <circle cx="60" cy="660" r="180" fill="#ff4fd8" opacity="0.22"/>
+        <path d="M0 540 Q210 470 420 550" stroke="#1ed760" stroke-width="2" fill="none" opacity="0.35"/>
+      </svg>
+      <div>
+        <div class="card-head">
+          <span class="kicker">★ ИТОГ 2026</span>
+          <span class="card-num">18 / 18</span>
+        </div>
+        <h2 class="title-xl" style="font-size:26px; margin-top:8px;">Кто мы в этом году</h2>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="panel" style="border-color:rgba(163,255,18,0.4);">
+          <div style="font-size:10.5px; font-weight:800; color:#a3ff12; text-transform:uppercase;">Ярик</div>
+          <div style="font-family:var(--font-display); font-size:15.5px; font-weight:800; margin-top:3px;">Главный фанат Лены и ночной писатель</div>
+          <div style="font-size:11.5px; opacity:0.88; margin-top:4px;">208.8K слов • 5 562 ласковых прозвищ • 1 359 раз поддержал • ГС на 10м 11с в 2 ночи • 102 «ой, забыл»</div>
+        </div>
+
+        <div class="panel" style="border-color:rgba(255,79,216,0.45);">
+          <div style="font-size:10.5px; font-weight:800; color:#ff8be6; text-transform:uppercase;">Лена ❤️</div>
+          <div style="font-family:var(--font-display); font-size:15.5px; font-weight:800; margin-top:3px;">Королева кружочков и утреннее солнышко</div>
+          <div style="font-size:11.5px; opacity:0.88; margin-top:4px;">32.3 часа ГС и кружочков • ответ за 8 сек • 332 «доброе утро» • 220 раз писала первой • 1 014 «любимый»</div>
+        </div>
+      </div>
+
+      <div class="panel-light" style="padding:11px 14px;">
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); text-align:center; gap:6px;">
+          <div>
+            <div style="font-family:var(--font-display); font-size:17.5px; font-weight:900; color:#a3ff12;">139.4K</div>
+            <div style="font-size:10px; opacity:0.8;">сообщений</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:17.5px; font-weight:900; color:#ff8be6;">1 774</div>
+            <div style="font-size:10px; opacity:0.8;">«люблю тебя»</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:17.5px; font-weight:900; color:#ffe066;">351/351</div>
+            <div style="font-size:10px; opacity:0.8;">дней вместе</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill active" style="flex:1; justify-content:center;" onclick="goToCard(0)">↺ Сначала</button>
+        <button class="btn-pill" style="flex:1; justify-content:center;" onclick="setMode('gallery')">⊞ Все 18 карточек</button>
+      </div>
+    `
+  }
+];
+
+let current = 0;
+
+function renderProgress() {
+  const row = document.getElementById('progressRow');
+  row.innerHTML = CARDS.map((_, i) => `
+    <div class="prog-seg ${i < current ? 'done' : ''} ${i === current ? 'active' : ''}" onclick="goToCard(${i})" title="Карточка ${i + 1}">
+      <div class="prog-seg-fill"></div>
+    </div>
+  `).join('');
+}
+
+function renderStoryCard() {
+  const c = CARDS[current];
+  const mount = document.getElementById('storyCardMount');
+  mount.innerHTML = `<article class="card ${c.theme} ${c.darkInk ? 'dark-ink' : ''}">${c.html}</article>`;
+  document.getElementById('ambientBg').style.setProperty('--glow', c.glow);
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === CARDS.length - 1;
+  document.getElementById('counterHint').textContent = `${current + 1} / ${CARDS.length}`;
+  renderProgress();
+}
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = CARDS.map((c, i) => `
+    <div class="gallery-item" onclick="openFromGallery(${i})">
+      <article class="card ${c.theme} ${c.darkInk ? 'dark-ink' : ''}">${c.html}</article>
+    </div>
+  `).join('');
+}
+
+function goToCard(idx) {
+  current = Math.max(0, Math.min(CARDS.length - 1, idx));
+  renderStoryCard();
+}
+function nextCard() { if (current < CARDS.length - 1) goToCard(current + 1); }
+function prevCard() { if (current > 0) goToCard(current - 1); }
+
+function setMode(mode) {
+  const isGallery = mode === 'gallery';
+  document.body.classList.toggle('gallery-mode', isGallery);
+  document.getElementById('btnStory').classList.toggle('active', !isGallery);
+  document.getElementById('btnGallery').classList.toggle('active', isGallery);
+  if (isGallery) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openFromGallery(idx) {
+  setMode('story');
+  goToCard(idx);
+}
+
+window.addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('gallery-mode')) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextCard(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+});
+
+let touchX = null;
+const shell = document.getElementById('storyShell');
+shell.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+shell.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (dx < -45) nextCard();
+  if (dx > 45) prevCard();
+  touchX = null;
+}, { passive: true });
+
+renderGallery();
+renderStoryCard();
+</script>
+</body>
+</html>
